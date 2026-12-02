@@ -1,27 +1,7 @@
-:root {
-    --accent-color: rgb(47, 83, 201);
-    --border-radius: 10px;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-button {
-    cursor: pointer;
-    border: none;
-    background-color: transparent;
-}
-
-.wrap {
+.App {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 20px;
-    max-width: 1200px;
+    gap: 10px;
+    max-width: 500px;
     margin: 0 auto;
-    padding: 40px 20px;
-    border: 1px solid #ddd;
 }

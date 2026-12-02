@@ -1,19 +1,20 @@
-.todo-editor {
+.Editor {
     display: flex;
     gap: 10px;
-    justify-content: center;
 }
 
-.todo-editor input {
+.Editor input {
     flex: 1;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: var(--border-radius);
+    padding: 15px;
+    border: 1px solid rgb(220,220,220);
+    border-radius: 5px;
 }
 
-.todo-editor button {
+.Editor button {
+    cursor: pointer;
     width: 80px;
-    height: 45px;
-    background-color: #eee;
-    border-radius: var(--border-radius);
+    border: none;
+    border-radius: 5px;
+    background-color: rgb(34,147,255);
+    color: #fff;
 }

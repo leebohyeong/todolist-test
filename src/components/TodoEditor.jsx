@@ -1,41 +1,42 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import './TodoEditor.css'
+import { useTodoStore } from '../context/todo/TodoContext'
+const TodoEditor = () => {
 
-const TodoEditor = ({onCreate}) => {
+  const {createTodo}=useTodoStore()
+  const [content, setContent]=useState('')
+  const inputRef = useRef(null)
 
-  const [content, setContent] = useState('');
-  const inputRef = useRef();
+  useEffect(()=>{
+    inputRef.current?.focus()
+  },[])
 
-  const onChangeContent = (e) => {
-    setContent(e.target.value)
+  const onSubmit=()=>{
+  
+    createTodo(content)
+    setContent('')
+    inputRef.current?.focus()
+
   }
 
-  const onKeyDonw = (e) => {
-    if(e.keyCode == 13) {
+  const onKeyDown=(e)=>{
+    if(e.keyCode==13){
       onSubmit()
     }
+
   }
 
-  const onSubmit = () => {
-    if(content === '') {
-      inputRef.current.focus()
-      return
-    }
-    onCreate(content)
-    setContent('')
-  }
 
   return (
-    <div className='todo-editor'>
-      <input 
-      type="text" 
-      ref={inputRef}
-      value={content}
-      onKeyDown={onKeyDonw}
-      onChange={onChangeContent}
-      placeholder='새로운 Todo...'
-      />
-      <button onClick={onSubmit}>추가</button>
+    <div className='Editor'>
+        <input 
+        type="text" 
+        ref={inputRef}
+        value={content}
+        onKeyDown={onKeyDown}
+        onChange={(e)=>setContent(e.target.value)}
+        placeholder='새로운 Todo...'/>
+        <button onClick={onSubmit}>추가</button>
     </div>
   )
 }
